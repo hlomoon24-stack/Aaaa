@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🔥 حاسبة نقاط مسابقة الإنقاذ من الحريق</title>
+  <style>
+    body {
+      margin: 0; background: #ffffff;
+      color: #000; font-family: 'Tahoma', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans Arabic', 'Arial', sans-serif;
+      min-height: 100vh; display: grid; place-items: start center; padding: 24px;
+    }
+    .container { width: min(1100px, 100%); }
+    .author { font-weight: 800; font-size: 16px; color: #111; background:#f3f4f6; border:1px solid #e5e7eb; padding:10px 14px; border-radius:12px; margin-bottom:10px; text-align:center; }
+    header { display: grid; gap: 6px; margin-bottom: 16px; text-align: center; }
+    h1 { margin: 0; font-size: clamp(22px, 3vw, 32px); letter-spacing: .3px; }
+    .sub { color: #444; font-size: 14px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .card { background: #f9fafb; border: 1px solid #ddd;
+      border-radius: 16px; padding: 18px; box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+    .card h2 { margin: 0 0 12px; font-size: 18px; color: #333; }
+    fieldset { border: 1px dashed #ccc; border-radius: 12px; padding: 12px; margin: 10px 0; }
+    legend { padding: 0 6px; color: #666; font-size: 13px; }
+    label { display: grid; gap: 6px; margin: 10px 0; font-size: 14px; }
+    select, input[type="number"], input[type="text"] {
+      background: #fff; color: #000; border: 1px solid #ccc;
+      border-radius: 12px; padding: 10px 12px; font-size: 15px; outline: none;
+    }
+    input[type="checkbox"] { transform: scale(1.2); }
+    .row { display: grid; grid-template-columns: 1fr 150px; gap: 10px; align-items: center; }
+    .hint { color: #666; font-size: 12px; }
+    .total { display: grid; gap: 8px; font-size: 18px; margin-top: 10px; font-weight: 700;
+      padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #ccc; }
+    .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; font-size: 12px; border: 1px solid #ccc; color: #333; }
+    .flex { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    button { border: none; cursor: pointer; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      background: #4f46e5; color: #fff; letter-spacing: .2px;
+      box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+    button.secondary { background: #f3f4f6; color: #333; border: 1px solid #ccc; box-shadow: none; }
+    footer { margin-top: 16px; color: #555; font-size: 12px; text-align: center; }
+    .note { font-size: 12px; color: #333; }
+    .page { margin-bottom: 16px; }
+    @media print {
+      .page2 { break-before: page; page-break-before: always; }
+      button, .actions { display:none !important; }
+      .author { margin-bottom: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="author">عمل المدرب: <strong>علي المقبالي</strong> — أخصائي ابتكار بمحافظة <strong>البريمي</strong></div>
+    <header>
+      <h1>🔥 حاسبة نقاط مسابقة <span style="color:#4f46e5">الإنقاذ من الحريق 🚒</span></h1>
+      <div class="sub">📝 أدخل نتيجة كل جولة وسيتم حساب المجموع تلقائيًا (حسب دليل المسابقة الرسمي).</div>
+    </header>
+
+    <!-- الصفحة الأولى: الجولتان -->
+    <div class="page page1">
+      <div class="grid">
+        <!-- الجولة الأولى -->
+        <section class="card" id="r1">
+          <h2>🏁 الجولة الأولى <span class="badge" id="r1Badge">✅ جاهزة للحساب</span></h2>
+          <fieldset>
+            <legend>🔓 المهمة 1: فتح الخزان بتحريك الحاجز</legend>
+            <label>
+              النتيجة
+              <select data-field="r1_m1">
+                <option value="" selected disabled>اختر النتيجة...</option>
+                <option value="20">👍 تحريك الحاجز وخروجه بالكامل دون سقوطه — 20 نقطة</option>
+                <option value="10">👌 تحريك الحاجز وخروجه بالكامل مع سقوطه — 10 نقاط</option>
+                <option value="0">⚠️ وجود جزء من الحاجز على المنطقة الخضراء — 0</option>
+              </select>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>🧑‍🚒 المهمة 2: نقل الأفراد (3 أفراد) إلى المنطقة الآمنة</legend>
+            <div class="row"><label>👤 عدد الأفراد بالكامل داخل المنطقة الآمنة</label>
+              <select data-field="r1_p_full">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="row"><label>➗ عدد الأفراد جزء داخل/جزء خارج المنطقة</label>
+              <select data-field="r1_p_partial">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="row"><label>🚫 عدد الأفراد خارج المنطقة الآمنة</label>
+              <select data-field="r1_p_out">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="hint">المجموع لا يتجاوز 3 تلقائيًا.</div>
+          </fieldset>
+          <fieldset>
+            <legend>🌳 المهمة 3: نقل الأشجار (5 أشجار) خارج منطقة الحريق</legend>
+            <div class="row"><label>🌲 عدد الأشجار بالكامل خارج منطقة الحريق</label>
+              <select data-field="r1_t_full">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div class="row"><label>🌱 عدد الأشجار جزء منها خارج منطقة الحريق</label>
+              <select data-field="r1_t_partial">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div class="row"><label>🔥 عدد الأشجار داخل منطقة الحريق</label>
+              <select data-field="r1_t_in">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div class="hint">المجموع لا يتجاوز 5 تلقائيًا (تُحسب النقاط فقط للأشجار خارج المنطقة بالكامل).</div>
+          </fieldset>
+          <fieldset>
+            <legend>➕ بنود إضافية</legend>
+            <label class="flex"><input type="checkbox" data-field="r1_return"> 🎁 مكافأة العودة إلى نقطة الانطلاق (+15)</label>
+            <div class="row"><label>🚫 عدد المخالفات</label><input type="number" min="0" value="0" data-field="r1_pen"></div>
+          </fieldset>
+          <div class="total">📊 مجموع الجولة الأولى: <span id="r1Total">0</span> نقطة</div>
+        </section>
+
+        <!-- الجولة الثانية -->
+        <section class="card" id="r2">
+          <h2>🏁 الجولة الثانية <span class="badge" id="r2Badge">✅ جاهزة للحساب</span></h2>
+          <fieldset>
+            <legend>🔓 المهمة 1: فتح الخزان بتحريك الحاجز</legend>
+            <label>
+              النتيجة
+              <select data-field="r2_m1">
+                <option value="" selected disabled>اختر النتيجة...</option>
+                <option value="20">👍 تحريك الحاجز وخروجه بالكامل دون سقوطه — 20 نقطة</option>
+                <option value="10">👌 تحريك الحاجز وخروجه بالكامل مع سقوطه — 10 نقاط</option>
+                <option value="0">⚠️ وجود جزء من الحاجز على المنطقة الخضراء — 0</option>
+              </select>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>🧑‍🚒 المهمة 2: نقل الأفراد (3 أفراد) إلى المنطقة الآمنة</legend>
+            <div class="row"><label>👤 عدد الأفراد بالكامل داخل المنطقة الآمنة</label>
+              <select data-field="r2_p_full">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="row"><label>➗ عدد الأفراد جزء داخل/جزء خارج المنطقة</label>
+              <select data-field="r2_p_partial">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="row"><label>🚫 عدد الأفراد خارج المنطقة الآمنة</label>
+              <select data-field="r2_p_out">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="hint">المجموع لا يتجاوز 3 تلقائيًا.</div>
+          </fieldset>
+          <fieldset>
+            <legend>🌳 المهمة 3: نقل الأشجار (5 أشجار) خارج منطقة الحريق</legend>
+            <div class="row"><label>🌲 عدد الأشجار بالكامل خارج منطقة الحريق</label>
+              <select data-field="r2_t_full">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div class="row"><label>🌱 عدد الأشجار جزء منها خارج منطقة الحريق</label>
+              <select data-field="r2_t_partial">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div class="row"><label>🔥 عدد الأشجار داخل منطقة الحريق</label>
+              <select data-field="r2_t_in">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <div class="hint">المجموع لا يتجاوز 5 تلقائيًا (تُحسب النقاط فقط للأشجار خارج المنطقة بالكامل).</div>
+          </fieldset>
+          <fieldset>
+            <legend>➕ بنود إضافية</legend>
+            <label class="flex"><input type="checkbox" data-field="r2_return"> 🎁 مكافأة العودة إلى نقطة الانطلاق (+15)</label>
+            <div class="row"><label>🚫 عدد المخالفات</label><input type="number" min="0" value="0" data-field="r2_pen"></div>
+          </fieldset>
+          <div class="total">📊 مجموع الجولة الثانية: <span id="r2Total">0</span> نقطة</div>
+        </section>
+      </div>
+    </div>
+
+    <!-- الصفحة الثانية: المجموع والتوقيع والملاحظات -->
+    <div class="page page2">
+      <section class="card">
+        <h2>🏆 النتيجة الإجمالية</h2>
+        <div class="total" style="font-size:22px">💯 المجموع الكلي (الجولتان): <span id="grandTotal">0</span> نقطة</div>
+        <fieldset>
+          <legend>✍️ توقيع اللاعبين</legend>
+          <div class="row"><label>اللاعب الأول</label><input type="text" placeholder="ادخل اسم اللاعب الأول"></div>
+          <div class="row"><label>اللاعب الثاني</label><input type="text" placeholder="ادخل اسم اللاعب الثاني"></div>
+        </fieldset>
+        <div class="actions">
+          <button id="printBtn">🖨️ طباعة</button>
+          <button class="secondary" id="resetBtn">🔄 إعادة التعيين</button>
+        </div>
+        <p class="note">ℹ️ ملاحظات:
+          <br>• 🌲 الأشجار تُحسب فقط إذا كانت بالكامل خارج منطقة الحريق.
+          <br>• 👤 الفرد داخل المنطقة = 15 نقطة، الجزئي = 10 نقاط، خارج = 0.
+          <br>• 🎁 العودة لنقطة الانطلاق = +15 نقطة.
+          <br>• 🚫 يخصم 5 نقاط لكل مخالفة لمس.
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      © 2025 — مبني على دليل مسابقات الروبوت والذكاء الاصطناعي 2025–2026.
+    </footer>
+  </div>
+
+  <script>
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    const fields = [
+      'r1_m1','r1_p_full','r1_p_partial','r1_p_out','r1_t_full','r1_t_partial','r1_t_in','r1_return','r1_pen',
+      'r2_m1','r2_p_full','r2_p_partial','r2_p_out','r2_t_full','r2_t_partial','r2_t_in','r2_return','r2_pen'
+    ];
+    const getVal = (name) => { const el = document.querySelector(`[data-field="${name}"]`); if (!el) return 0; if (el.type === 'checkbox') return el.checked ? 1 : 0; return Number(el.value || 0); };
+    function clampGroups(max, a, b, c) { const sum = a + b + c; if (sum <= max) return {a,b,c, over:false}; const factor = max / (sum || 1); let na = Math.floor(a * factor), nb = Math.floor(b * factor), nc = Math.floor(c * factor); while (na + nb + nc < max) { if (a>=b && a>=c) na++; else if (b>=a && b>=c) nb++; else nc++; } return {a:na,b:nb,c:nc, over:true}; }
+    function scoreRound(prefix) { const m1 = getVal(`${prefix}_m1`); let pF = getVal(`${prefix}_p_full`), pP = getVal(`${prefix}_p_partial`), pO = getVal(`${prefix}_p_out`); const adjP = clampGroups(3, pF, pP, pO); pF = adjP.a; pP = adjP.b; pO = adjP.c; const m2 = (pF * 15) + (pP * 10); let tF = getVal(`${prefix}_t_full`), tP = getVal(`${prefix}_t_partial`), tI = getVal(`${prefix}_t_in`); const adjT = clampGroups(5, tF, tP, tI); tF = adjT.a; tP = adjT.b; tI = adjT.c; const m3 = (tF * 10); const bonus = getVal(`${prefix}_return`) ? 15 : 0; const penalties = Math.max(0, getVal(`${prefix}_pen`)) * 5; const total = Number(m1) + m2 + m3 + bonus - penalties; return { total }; }
+    function render() { const r1 = scoreRound('r1'); const r2 = scoreRound('r2'); $('#r1Total').textContent = r1.total; $('#r2Total').textContent = r2.total; $('#grandTotal').textContent = r1.total + r2.total; }
+    function onPeopleChange(prefix, changedField){
+      const f = document.querySelector(`[data-field="${prefix}_p_full"]`);
+      const p = document.querySelector(`[data-field="${prefix}_p_partial"]`);
+      const o = document.querySelector(`[data-field="${prefix}_p_out"]`);
+      const fieldsMap = {full:f, partial:p, out:o};
+      const other = Object.entries(fieldsMap).filter(([k])=>k!==changedField).map(([,el])=>Number(el.value||0));
+      const sumOthers = other[0] + other[1];
+      const allowed = Math.max(0, 3 - sumOthers);
+      const changedEl = changedField==='full'?f: changedField==='partial'?p:o;
+      if(Number(changedEl.value) > allowed){ changedEl.value = String(allowed); }
+    }
+    function onTreesChange(prefix, changedField){
+      const f = document.querySelector(`[data-field="${prefix}_t_full"]`);
+      const p = document.querySelector(`[data-field="${prefix}_t_partial"]`);
+      const i = document.querySelector(`[data-field="${prefix}_t_in"]`);
+      const fieldsMap = {full:f, partial:p, in:i};
+      const other = Object.entries(fieldsMap).filter(([k])=>k!==changedField).map(([,el])=>Number(el.value||0));
+      const sumOthers = other[0] + other[1];
+      const allowed = Math.max(0, 5 - sumOthers);
+      const changedEl = changedField==='full'?f: changedField==='partial'?p:i;
+      if(Number(changedEl.value) > allowed){ changedEl.value = String(allowed); }
+    }
+    fields.forEach(f => {
+      const el = document.querySelector(`[data-field="${f}"]`);
+      if(!el) return;
+      el.addEventListener('input', (e)=>{
+        const name = e.target.getAttribute('data-field') || '';
+        if(name.endsWith('_p_full')) onPeopleChange(name.slice(0,2), 'full');
+        if(name.endsWith('_p_partial')) onPeopleChange(name.slice(0,2), 'partial');
+        if(name.endsWith('_p_out')) onPeopleChange(name.slice(0,2), 'out');
+        if(name.endsWith('_t_full')) onTreesChange(name.slice(0,2), 'full');
+        if(name.endsWith('_t_partial')) onTreesChange(name.slice(0,2), 'partial');
+        if(name.endsWith('_t_in')) onTreesChange(name.slice(0,2), 'in');
+        render();
+      });
+      el.addEventListener('change', (e)=>{
+        const name = e.target.getAttribute('data-field') || '';
+        if(name.endsWith('_p_full')) onPeopleChange(name.slice(0,2), 'full');
+        if(name.endsWith('_p_partial')) onPeopleChange(name.slice(0,2), 'partial');
+        if(name.endsWith('_p_out')) onPeopleChange(name.slice(0,2), 'out');
+        if(name.endsWith('_t_full')) onTreesChange(name.slice(0,2), 'full');
+        if(name.endsWith('_t_partial')) onTreesChange(name.slice(0,2), 'partial');
+        if(name.endsWith('_t_in')) onTreesChange(name.slice(0,2), 'in');
+        render();
+      });
+    });
+    $('#printBtn').addEventListener('click', () => window.print());
+    $('#resetBtn').addEventListener('click', () => { $$('input[type="number"]').forEach(i => i.value = 0); $$('select').forEach(s => s.value = ""); $$('input[type="checkbox"]').forEach(c => c.checked = false); $$('input[type="text"]').forEach(t => t.value = ""); render(); });
+    render();
+  </script>
+</body>
+</html>
